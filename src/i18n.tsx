@@ -1,8 +1,61 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 
-export type Lang = 'ru' | 'en'
+export type Lang = 'it' | 'en' | 'ru'
 
 const DICT = {
+  it: {
+    tabToday: 'Oggi',
+    tabAdd: 'Aggiungi',
+    tabStats: 'Statistiche',
+    tabProfile: 'Profilo',
+    hToday: '🍽️ Oggi',
+    hAdd: '➕ Aggiungi',
+    hStats: '📊 Statistiche',
+    hProfile: '⚙️ Profilo',
+    loading: 'Caricamento...',
+
+    breakfast: '🌅 Colazione',
+    lunch: '☀️ Pranzo',
+    dinner: '🌙 Cena',
+    snack: '🍎 Spuntino',
+
+    kcal: 'kcal',
+    g: 'g',
+    ml: 'ml',
+    cm: 'cm',
+    kg: 'kg',
+    pShort: 'P',
+    fShort: 'G',
+    cShort: 'C',
+
+    remaining: 'Restano',
+    protein: 'Proteine',
+    fat: 'Grassi',
+    carbs: 'Carboidrati',
+    calories: 'Calorie',
+
+    emptyDay: 'Ancora niente. Aggiungi il primo piatto!',
+    water: '💧 Acqua',
+
+    searchPlaceholder: 'Cerca un alimento...',
+    searching: 'Ricerca...',
+    nothingFound: 'Nessun risultato',
+    portion: 'Porzione',
+    meal: 'Pasto',
+    logBtn: 'Registra',
+    added: 'Aggiunto!',
+
+    weekKcal: 'Calorie · ultimi 7 giorni',
+    legendToday: 'Oggi',
+    legendOver: 'Oltre l\'obiettivo',
+    weekAvg: 'Media settimanale',
+
+    goals: 'Obiettivi nutrizionali',
+    save: 'Salva',
+    saved: 'Salvato',
+
+    demoBadge: 'DEMO',
+  },
   ru: {
     tabToday: 'Сегодня',
     tabAdd: 'Добавить',
@@ -114,6 +167,7 @@ const DICT = {
 export type Dict = typeof DICT['ru']
 
 const WEEKDAYS = {
+  it: { Mon: 'Lun', Tue: 'Mar', Wed: 'Mer', Thu: 'Gio', Fri: 'Ven', Sat: 'Sab', Sun: 'Dom' },
   ru: { Mon: 'Пн', Tue: 'Вт', Wed: 'Ср', Thu: 'Чт', Fri: 'Пт', Sat: 'Сб', Sun: 'Вс' },
   en: { Mon: 'Mon', Tue: 'Tue', Wed: 'Wed', Thu: 'Thu', Fri: 'Fri', Sat: 'Sat', Sun: 'Sun' },
 }
@@ -128,7 +182,7 @@ interface Ctx {
 const I18nContext = createContext<Ctx | null>(null)
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>('ru')
+  const [lang, setLang] = useState<Lang>('it')
   const value: Ctx = {
     lang,
     setLang,

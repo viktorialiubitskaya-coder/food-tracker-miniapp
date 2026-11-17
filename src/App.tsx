@@ -27,7 +27,7 @@ function LangToggle() {
 
   return (
     <div className="flex rounded-full bg-gray-100 p-0.5 text-xs font-semibold">
-      {(['ru', 'en'] as const).map(l => (
+      {(['it', 'en', 'ru'] as const).map(l => (
         <button
           key={l}
           onClick={() => setLang(l)}
